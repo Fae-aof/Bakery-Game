@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://b2yalghajc4jx"]
+
+[ext_resource type="Script" uid="uid://c1b12cb7qj6we" path="res://Baking/recipe.gd" id="1_0442l"]
+
+[resource]
+script = ExtResource("1_0442l")
+name = "Brownies"
+cost = 50
+servings = 100
+profit = 300
+xp = 200
+prep_time = 3.0
+metadata/_custom_type_script = "uid://c1b12cb7qj6we"

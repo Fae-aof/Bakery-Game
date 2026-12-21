@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://dyhrqvw2h3hug"]
+
+[ext_resource type="Script" uid="uid://c1b12cb7qj6we" path="res://Baking/recipe.gd" id="1_dkh3f"]
+
+[resource]
+script = ExtResource("1_dkh3f")
+name = "Cookies"
+cost = 5
+servings = 30
+profit = 30
+xp = 30
+prep_time = 1.0
+metadata/_custom_type_script = "uid://c1b12cb7qj6we"

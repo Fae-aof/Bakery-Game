@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://djiqop2vvwov"]
+
+[ext_resource type="StyleBox" uid="uid://bhetg0sbcwjm2" path="res://StyleBox/Big UI Panel Brown.tres" id="1_4wgbb"]
+[ext_resource type="Script" uid="uid://bcfdcenrdpnc" path="res://Baking/recipe_slot.gd" id="2_pi37m"]
+
+[node name="Recipe Slot" type="Panel" unique_id=155264262]
+custom_minimum_size = Vector2(325, 450)
+theme_override_styles/panel = ExtResource("1_4wgbb")
+script = ExtResource("2_pi37m")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=6380753]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=791322058]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=899349836]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25330144, 0.17579746, 0.064409286, 1)
+theme_override_font_sizes/font_size = 32
+text = "Title"
+horizontal_alignment = 1
+
+[node name="Cost" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2115464226]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25330144, 0.17579746, 0.064409286, 1)
+theme_override_font_sizes/font_size = 24
+text = "Cost: "
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=2095344630]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+
+[node name="Earning" type="Label" parent="MarginContainer/VBoxContainer" unique_id=138623492]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25330144, 0.17579746, 0.064409286, 1)
+theme_override_font_sizes/font_size = 24
+text = "Earning: "
+horizontal_alignment = 1
+
+[node name="XP" type="Label" parent="MarginContainer/VBoxContainer" unique_id=752170649]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25330144, 0.17579746, 0.064409286, 1)
+theme_override_font_sizes/font_size = 24
+text = "XP: "
+horizontal_alignment = 1
+
+[node name="Prep Time" type="Label" parent="MarginContainer/VBoxContainer" unique_id=774629570]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25330144, 0.17579746, 0.064409286, 1)
+theme_override_font_sizes/font_size = 24
+text = "Prep Time: "
+horizontal_alignment = 1

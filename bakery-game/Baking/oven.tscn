@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://wahq7lnv5xm2"]
+
+[ext_resource type="Script" uid="uid://cq066xs7jloq2" path="res://Baking/oven.gd" id="1_tr0nn"]
+
+[node name="Oven" type="Button" unique_id=690218239]
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_tr0nn")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

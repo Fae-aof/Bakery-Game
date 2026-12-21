@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://c6e3bluxws0ko"]
+
+[ext_resource type="Script" uid="uid://c1b12cb7qj6we" path="res://Baking/recipe.gd" id="1_mii3o"]
+
+[resource]
+script = ExtResource("1_mii3o")
+name = "Muffins"
+cost = 100
+servings = 120
+profit = 600
+xp = 480
+prep_time = 6.0
+metadata/_custom_type_script = "uid://c1b12cb7qj6we"

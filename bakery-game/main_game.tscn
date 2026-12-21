@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bgdiutuy710in"]
+
+[sub_resource type="TileSet" id="TileSet_ihbon"]
+tile_shape = 1
+tile_size = Vector2i(128, 64)
+
+[node name="Main Game" type="Node2D" unique_id=1465890065]
+
+[node name="TileMap" type="TileMap" parent="." unique_id=1414381020]
+y_sort_enabled = true
+tile_set = SubResource("TileSet_ihbon")
+format = 2

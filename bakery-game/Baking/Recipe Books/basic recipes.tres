@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Recipe_List" format=3 uid="uid://cey7wfxvc0maj"]
+
+[ext_resource type="Resource" uid="uid://b2yalghajc4jx" path="res://Baking/Recipes/brownies.tres" id="1_dwrmi"]
+[ext_resource type="Resource" uid="uid://dyhrqvw2h3hug" path="res://Baking/Recipes/cookies.tres" id="2_vdb8n"]
+[ext_resource type="Resource" uid="uid://c6e3bluxws0ko" path="res://Baking/Recipes/muffins.tres" id="3_prw06"]
+[ext_resource type="Script" uid="uid://cr0fg2k4da73a" path="res://Baking/recipe_list.gd" id="4_e5o2g"]
+[ext_resource type="Resource" uid="uid://c3x3e8rfdb1sm" path="res://Baking/Recipes/cupcakes.tres" id="4_vdb8n"]
+
+[resource]
+script = ExtResource("4_e5o2g")
+recipes = Array[Resource]([ExtResource("1_dwrmi"), ExtResource("2_vdb8n"), ExtResource("3_prw06"), ExtResource("4_vdb8n")])
+metadata/_custom_type_script = "uid://cr0fg2k4da73a"

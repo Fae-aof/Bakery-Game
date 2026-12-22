@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://do6on2f04dfat"
-path="res://.godot/imported/grass add.png-ce4eb3142a4510291e923f2a453c1d53.ctex"
+uid="uid://cduq8vtyvc3y7"
+path="res://.godot/imported/oven tall.png-1b25cfd56c556bd1536985a360df8b2c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Tiles/grass add.png"
-dest_files=["res://.godot/imported/grass add.png-ce4eb3142a4510291e923f2a453c1d53.ctex"]
+source_file="res://Tiles/oven tall.png"
+dest_files=["res://.godot/imported/oven tall.png-1b25cfd56c556bd1536985a360df8b2c.ctex"]
 
 [params]
 

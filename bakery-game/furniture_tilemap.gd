@@ -1,0 +1,27 @@
+extends TileMapLayer
+
+var tile_dict = {
+	200 : preload("res://Baking/oven.tscn")
+}
+
+var parent_node
+
+func _ready() -> void:
+	parent_node = get_parent().get_node("Furniture Parent")
+	replace_tiles()
+
+func replace_tiles():
+	for tile_pos in get_used_cells():
+		var tile_id = get_cell_source_id(tile_pos)
+		
+		if tile_dict.has(tile_id):
+			var scene = tile_dict[tile_id]
+			replace_tile_with_object(tile_pos, scene)
+
+func replace_tile_with_object(tile_pos : Vector2, object_scene : PackedScene):
+	set_cell(tile_pos, -1)
+	if object_scene:
+		var object = object_scene.instantiate()
+		var local = map_to_local(tile_pos)
+		object.global_position = to_global(local) - Vector2(132 , 98)
+		parent_node.add_child(object)

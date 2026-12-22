@@ -1,10 +1,17 @@
 [gd_scene format=3 uid="uid://wahq7lnv5xm2"]
 
+[ext_resource type="Texture2D" uid="uid://d0p2cp7yhflar" path="res://Tiles/oven.png" id="1_4b1xx"]
 [ext_resource type="Script" uid="uid://cq066xs7jloq2" path="res://Baking/oven.gd" id="1_tr0nn"]
+[ext_resource type="Resource" uid="uid://cey7wfxvc0maj" path="res://Baking/Recipe Books/basic recipes.tres" id="3_xe4g7"]
 
 [node name="Oven" type="Button" unique_id=690218239]
-offset_right = 8.0
-offset_bottom = 8.0
+z_index = 1
+custom_minimum_size = Vector2(64, 64)
+offset_right = 136.0
+offset_bottom = 132.0
+icon = ExtResource("1_4b1xx")
+flat = true
 script = ExtResource("1_tr0nn")
+recipe_list = ExtResource("3_xe4g7")
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

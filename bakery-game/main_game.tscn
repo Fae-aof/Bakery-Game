@@ -80,6 +80,7 @@ tile_set = SubResource("TileSet_8vrlf")
 script = ExtResource("7_4srsv")
 
 [node name="Marker" type="Sprite2D" parent="Furniture" unique_id=9030850]
+z_index = 1
 position = Vector2(0, 30)
 texture = ExtResource("5_2pltu")
 
@@ -97,9 +98,18 @@ position = Vector2(536, 186)
 [node name="Button" type="Button" parent="." unique_id=655293180]
 offset_left = 26.0
 offset_top = 595.0
-offset_right = 303.0
+offset_right = 257.0
 offset_bottom = 689.0
 text = "New Table
 Cost: 10"
 
+[node name="Buy Oven" type="Button" parent="." unique_id=1612942911]
+offset_left = 282.0
+offset_top = 595.0
+offset_right = 513.0
+offset_bottom = 689.0
+text = "New Oven
+Cost: 25"
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Buy Oven" to="." method="_on_buy_oven_pressed"]

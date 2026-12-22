@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://63bitd15jv0p" path="res://Furniture/counter.gd" id="2_hd0nn"]
 
 [node name="Counter" type="Button" unique_id=1812453325 groups=["counter"]]
+y_sort_enabled = true
 icon = ExtResource("1_tpox3")
 flat = true
 script = ExtResource("2_hd0nn")

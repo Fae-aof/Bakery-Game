@@ -48,10 +48,11 @@ func _process(delta: float) -> void:
 		bar.value = time
 		if time <= 0:
 			spot = entrance
-			GameManager.money += food.profit / food.servings
+			var gain = food.profit / food.servings
+			GameManager.money += gain
 			eating = false
 			eaten = true
-			table.emptied()
+			table.emptied(gain)
 			bar.hide()
 
 func start_eating():

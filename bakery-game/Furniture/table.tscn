@@ -4,9 +4,23 @@
 [ext_resource type="Script" uid="uid://2y6pqgrdkbip" path="res://Furniture/table.gd" id="2_y2okw"]
 
 [node name="Table" type="Sprite2D" unique_id=1795847128 groups=["table"]]
+y_sort_enabled = true
 texture = ExtResource("1_8fjn0")
 centered = false
 script = ExtResource("2_y2okw")
 
 [node name="Spot" type="Marker2D" parent="." unique_id=648034980]
 position = Vector2(65, 31)
+
+[node name="Point" type="Label" parent="." unique_id=1119787162]
+visible = false
+z_index = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -25.0
+offset_bottom = 3.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "+1"
+horizontal_alignment = 1

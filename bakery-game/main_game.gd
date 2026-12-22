@@ -25,3 +25,10 @@ func spawn_customer():
 	add_child(customer)
 	customer.global_position = entrance.global_position
 	customer.entrance = entrance.global_position
+
+
+func _on_buy_oven_pressed() -> void:
+	if GameManager.money >= 25:
+		GameManager.money -= 25
+		furniture.build_id = 201
+		furniture.building = true

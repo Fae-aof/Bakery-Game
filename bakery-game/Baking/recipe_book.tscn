@@ -5,7 +5,16 @@
 [ext_resource type="Resource" uid="uid://cey7wfxvc0maj" path="res://Baking/Recipe Books/basic recipes.tres" id="2_fhmh0"]
 [ext_resource type="PackedScene" uid="uid://djiqop2vvwov" path="res://Baking/recipe_slot.tscn" id="2_h0rbc"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fhmh0"]
+bg_color = Color(0.81609297, 0.31543326, 0.21918863, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.3736732, 0.10872569, 0.09314241, 1)
+
 [node name="Recipe Book" type="CanvasLayer" unique_id=2071250377]
+layer = 2
 script = ExtResource("1_sb8qq")
 recipe_list = ExtResource("2_fhmh0")
 
@@ -47,3 +56,17 @@ layout_mode = 2
 
 [node name="Recipe Slot6" parent="MarginContainer/ScrollContainer/Recipe Slots" unique_id=1500338600 instance=ExtResource("2_h0rbc")]
 layout_mode = 2
+
+[node name="Close" type="Button" parent="." unique_id=839354850]
+custom_minimum_size = Vector2(50, 50)
+offset_left = 12.0
+offset_top = 50.0
+offset_right = 73.0
+offset_bottom = 113.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_fhmh0")
+text = "X"
+
+[connection signal="pressed" from="Close" to="." method="_on_close_pressed"]

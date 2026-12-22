@@ -38,7 +38,7 @@ text = "Cost: "
 horizontal_alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=2095344630]
-custom_minimum_size = Vector2(200, 200)
+custom_minimum_size = Vector2(180, 180)
 layout_mode = 2
 
 [node name="Earning" type="Label" parent="MarginContainer/VBoxContainer" unique_id=138623492]
@@ -61,3 +61,11 @@ theme_override_colors/font_color = Color(0.25330144, 0.17579746, 0.064409286, 1)
 theme_override_font_sizes/font_size = 24
 text = "Prep Time: "
 horizontal_alignment = 1
+
+[node name="Bake" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1221315209]
+custom_minimum_size = Vector2(180, 35)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Bake"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Bake" to="." method="_on_bake_pressed"]

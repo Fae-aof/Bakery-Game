@@ -5,6 +5,8 @@ extends CanvasLayer
 
 func _ready() -> void:
 	GameManager.connect("show_recipes", show_recipes)
+	for i in recipe_slots.get_children():
+		i.connect("bake_button_pressed", hide)
 	hide()
 
 func show_recipes(list : Recipe_List):
@@ -21,3 +23,7 @@ func show_recipes(list : Recipe_List):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+
+func _on_close_pressed() -> void:
+	hide()

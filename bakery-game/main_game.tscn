@@ -1,12 +1,41 @@
-[gd_scene format=3 uid="uid://bgdiutuy710in"]
+[gd_scene format=4 uid="uid://bgdiutuy710in"]
 
-[sub_resource type="TileSet" id="TileSet_ihbon"]
+[ext_resource type="Texture2D" uid="uid://ncswc3u4j58j" path="res://Tiles/grass.png" id="1_1oj5k"]
+[ext_resource type="Texture2D" uid="uid://defgw8eiato0j" path="res://Tiles/cream tile.png" id="1_6bm6p"]
+[ext_resource type="Texture2D" uid="uid://do6on2f04dfat" path="res://Tiles/grass add.png" id="2_dugkq"]
+[ext_resource type="Texture2D" uid="uid://bow77pvsotfuh" path="res://Tiles/path.png" id="4_2pltu"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f52ns"]
+texture = ExtResource("1_6bm6p")
+texture_region_size = Vector2i(128, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l5ukw"]
+texture = ExtResource("2_dugkq")
+texture_region_size = Vector2i(128, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4srsv"]
+texture = ExtResource("1_1oj5k")
+texture_region_size = Vector2i(128, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mf81u"]
+texture = ExtResource("4_2pltu")
+texture_region_size = Vector2i(128, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_8vrlf"]
 tile_shape = 1
 tile_size = Vector2i(128, 64)
+sources/19 = SubResource("TileSetAtlasSource_f52ns")
+sources/20 = SubResource("TileSetAtlasSource_l5ukw")
+sources/21 = SubResource("TileSetAtlasSource_4srsv")
+sources/22 = SubResource("TileSetAtlasSource_mf81u")
 
 [node name="Main Game" type="Node2D" unique_id=1465890065]
 
-[node name="TileMap" type="TileMap" parent="." unique_id=1414381020]
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=141802169]
 y_sort_enabled = true
-tile_set = SubResource("TileSet_ihbon")
-format = 2
+tile_map_data = PackedByteArray("AAABAAYAFQAAAAAAAAABAAUAFQAAAAAAAAACAAQAFQAAAAAAAAABAAMAFQAAAAAAAAABAAQAFQAAAAAAAAAAAAUAFQAAAAAAAAAAAAYAFQAAAAAAAAAAAAcAFQAAAAAAAAACAAMAFQAAAAAAAAACAAIAFQAAAAAAAAACAAUAFQAAAAAAAAABAAcAFQAAAAAAAAABAAgAFQAAAAAAAAACAAYAFQAAAAAAAAADAAQAFQAAAAAAAAACAAgAFQAAAAAAAAACAAcAFQAAAAAAAAADAAYAFQAAAAAAAAADAAUAFQAAAAAAAAABAAkAFQAAAAAAAAAAABEAFAAAAAAAAAABABAAFAAAAAAAAAABAA8AFAAAAAAAAAACAA4AFAAAAAAAAAACAA8AFAAAAAAAAAADABAAFAAAAAAAAAACABEAFAAAAAAAAAACABIAFAAAAAAAAAABABMAFAAAAAAAAAABABQAFAAAAAAAAAAAABMAFAAAAAAAAAABABIAFAAAAAAAAAABABEAFAAAAAAAAAACABAAFAAAAAAAAAAAABIAFAAAAAAAAAADABIAFAAAAAAAAAACABMAFAAAAAAAAAACABQAFAAAAAAAAAABABUAFAAAAAAAAAADABEAFAAAAAAAAAAFABEAEwAAAAAAAAAGABAAEwAAAAAAAAAGAA8AEwAAAAAAAAAHAA4AEwAAAAAAAAAHAA8AEwAAAAAAAAAIABAAEwAAAAAAAAAHABEAEwAAAAAAAAAHABIAEwAAAAAAAAAGABMAEwAAAAAAAAAGABQAEwAAAAAAAAAFABMAEwAAAAAAAAAGABIAEwAAAAAAAAAHABAAEwAAAAAAAAAGABEAEwAAAAAAAAAFABIAEwAAAAAAAAAFABAAEwAAAAAAAAAFAA8AEwAAAAAAAAAGAA4AEwAAAAAAAAAGAA0AEwAAAAAAAAAEABEAEwAAAAAAAAAFAAYAFgAAAAAAAAAFAAUAFgAAAAAAAAAGAAQAFgAAAAAAAAAGAAMAFgAAAAAAAAAHAAIAFgAAAAAAAAAHAAMAFgAAAAAAAAAIAAQAFgAAAAAAAAAIAAUAFgAAAAAAAAAIAAYAFgAAAAAAAAAHAAcAFgAAAAAAAAAHAAgAFgAAAAAAAAAGAAkAFgAAAAAAAAAGAAgAFgAAAAAAAAAFAAcAFgAAAAAAAAAGAAYAFgAAAAAAAAAGAAUAFgAAAAAAAAAHAAQAFgAAAAAAAAAHAAUAFgAAAAAAAAAHAAYAFgAAAAAAAAAGAAcAFgAAAAAAAAA=")
+tile_set = SubResource("TileSet_8vrlf")

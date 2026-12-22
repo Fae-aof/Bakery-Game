@@ -15,6 +15,7 @@ script = ExtResource("1_tr0nn")
 recipe_list = ExtResource("3_xe4g7")
 
 [node name="Cooking Bar" type="ProgressBar" parent="." unique_id=885807060]
+visible = false
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -24,6 +25,7 @@ grow_horizontal = 2
 show_percentage = false
 
 [node name="Time Left Label" type="Label" parent="." unique_id=1921328437]
+visible = false
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0

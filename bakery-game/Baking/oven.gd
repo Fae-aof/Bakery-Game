@@ -14,7 +14,6 @@ var current_recipe
 func _on_pressed() -> void:
 	if done:
 		if GameManager.done_baking(current_recipe):
-			GameManager.money += current_recipe.profit
 			baking = false
 			cooking_bar.hide()
 			time_left_label.hide()

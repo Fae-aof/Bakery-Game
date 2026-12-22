@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c4dfslfkufiuj"]
+
+[ext_resource type="Texture2D" uid="uid://b3cnlbtgx25i4" path="res://Tiles/table.png" id="1_8fjn0"]
+[ext_resource type="Script" uid="uid://2y6pqgrdkbip" path="res://Furniture/table.gd" id="2_y2okw"]
+
+[node name="Table" type="Sprite2D" unique_id=1795847128 groups=["table"]]
+texture = ExtResource("1_8fjn0")
+centered = false
+script = ExtResource("2_y2okw")
+
+[node name="Spot" type="Marker2D" parent="." unique_id=648034980]
+position = Vector2(65, 31)

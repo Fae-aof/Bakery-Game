@@ -1,8 +1,9 @@
 extends TileMapLayer
 
 var tile_dict = {
-	200 : preload("res://Baking/oven.tscn"),
-	300 : preload("res://Furniture/counter.tscn")
+	201 : preload("res://Baking/oven.tscn"),
+	301 : preload("res://Furniture/counter.tscn"),
+	401 : preload("res://Furniture/table.tscn")
 }
 
 var parent_node

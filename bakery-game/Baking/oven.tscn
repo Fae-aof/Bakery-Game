@@ -15,12 +15,22 @@ script = ExtResource("1_tr0nn")
 recipe_list = ExtResource("3_xe4g7")
 
 [node name="Cooking Bar" type="ProgressBar" parent="." unique_id=885807060]
-visible = false
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = -32.0
-offset_bottom = -5.0
+offset_top = -17.0
+offset_bottom = -1.0
 grow_horizontal = 2
+show_percentage = false
+
+[node name="Time Left Label" type="Label" parent="." unique_id=1921328437]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -45.0
+offset_bottom = -22.0
+grow_horizontal = 2
+text = "0min 0s"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

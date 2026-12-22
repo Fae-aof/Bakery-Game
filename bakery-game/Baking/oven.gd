@@ -1,11 +1,13 @@
 extends Button
 
 @onready var cooking_bar: ProgressBar = $"Cooking Bar"
+@onready var time_left_label: Label = $"Time Left Label"
 
 @export var recipe_list : Recipe_List
 
 var baking = false
 var timer = 0
+var total_time = 0
 var current_recipe
 
 func _on_pressed() -> void:
@@ -16,7 +18,8 @@ func _on_pressed() -> void:
 func bake(recipe : Recipe):
 	cooking_bar.show()
 	timer = 0
-	cooking_bar.max_value = recipe.prep_time * 60
+	total_time = recipe.prep_time * 60
+	cooking_bar.max_value = total_time
 	current_recipe = recipe
 	baking = true
 
@@ -24,6 +27,12 @@ func _process(delta: float) -> void:
 	timer += delta
 	if baking:
 		cooking_bar.value = timer
+		var min = floori((total_time - timer) / 60)
+		var sec = roundi(total_time - timer) % 60
+		if min > 0:
+			time_left_label.text = str(min) + "min " + str(sec) + "s"
+		else:
+			time_left_label.text = str(sec) + "s"
 		if cooking_bar.value >= cooking_bar.max_value:
 			GameManager.money += current_recipe.profit
 			baking = false

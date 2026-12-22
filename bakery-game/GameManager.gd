@@ -1,6 +1,6 @@
 extends Node
 
-@export var money = 10
+@export var money = 100
 var selected_oven
 
 signal show_recipes

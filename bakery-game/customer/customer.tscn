@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://vdi7315ejusy"]
+
+[ext_resource type="Texture2D" uid="uid://ckhudaq58hfa8" path="res://Sprites/character ph.png" id="1_2c3mv"]
+[ext_resource type="Script" uid="uid://d01siuf2d3wrq" path="res://customer/customer.gd" id="1_qmmwg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vivr"]
+radius = 32.0
+height = 64.0
+
+[node name="Area2D" type="Area2D" unique_id=106611894]
+script = ExtResource("1_qmmwg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1022776040]
+texture = ExtResource("1_2c3mv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=639288519]
+shape = SubResource("CapsuleShape2D_1vivr")

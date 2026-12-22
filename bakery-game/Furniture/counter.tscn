@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://d3sh3378wxq0b"]
+
+[ext_resource type="Texture2D" uid="uid://cgls8p34k1ar1" path="res://Tiles/cream counter.png" id="1_tpox3"]
+[ext_resource type="Script" uid="uid://63bitd15jv0p" path="res://Furniture/counter.gd" id="2_hd0nn"]
+
+[node name="Counter" type="Sprite2D" unique_id=217864432 groups=["counter"]]
+texture = ExtResource("1_tpox3")
+centered = false
+script = ExtResource("2_hd0nn")
+
+[node name="Food" type="Sprite2D" parent="." unique_id=1359338330]
+position = Vector2(64, 40)

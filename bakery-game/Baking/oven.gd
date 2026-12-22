@@ -6,16 +6,28 @@ extends Button
 @export var recipe_list : Recipe_List
 
 var baking = false
+var done = false
 var timer = 0
 var total_time = 0
 var current_recipe
 
 func _on_pressed() -> void:
-	if !baking:
+	if done:
+		if GameManager.done_baking(current_recipe):
+			GameManager.money += current_recipe.profit
+			baking = false
+			cooking_bar.hide()
+			time_left_label.hide()
+			done = false
+		else:
+			time_left_label.text = "No empty counters"
+	elif !baking:
 		GameManager.show_recipes.emit(recipe_list)
 		GameManager.selected_oven = self
-
+	
+	
 func bake(recipe : Recipe):
+	time_left_label.show()
 	cooking_bar.show()
 	timer = 0
 	total_time = recipe.prep_time * 60
@@ -34,6 +46,6 @@ func _process(delta: float) -> void:
 		else:
 			time_left_label.text = str(sec) + "s"
 		if cooking_bar.value >= cooking_bar.max_value:
-			GameManager.money += current_recipe.profit
+			time_left_label.text = "Done"
+			done = true
 			baking = false
-			cooking_bar.hide()

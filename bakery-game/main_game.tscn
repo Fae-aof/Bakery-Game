@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://d0p2cp7yhflar" path="res://Tiles/oven.png" id="5_2pltu"]
 [ext_resource type="Script" uid="uid://ytqnn21wmumn" path="res://furniture_tilemap.gd" id="7_4srsv"]
 [ext_resource type="PackedScene" uid="uid://dyhib7lbwnlyy" path="res://Baking/recipe_book.tscn" id="7_f52ns"]
+[ext_resource type="Texture2D" uid="uid://cgls8p34k1ar1" path="res://Tiles/cream counter.png" id="7_mf81u"]
 [ext_resource type="PackedScene" uid="uid://b0mgr3ypf1dgn" path="res://main_ui.tscn" id="10_mf81u"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l5ukw"]
@@ -37,6 +38,12 @@ texture = ExtResource("4_6bm6p")
 texture_region_size = Vector2i(128, 64)
 0:0/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_02kkc"]
+texture = ExtResource("7_mf81u")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:1/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_8vrlf"]
 tile_shape = 1
 tile_size = Vector2i(128, 64)
@@ -47,6 +54,7 @@ sources/0 = SubResource("TileSetAtlasSource_l5ukw")
 sources/1 = SubResource("TileSetAtlasSource_mf81u")
 sources/100 = SubResource("TileSetAtlasSource_f52ns")
 sources/200 = SubResource("TileSetAtlasSource_4srsv")
+sources/300 = SubResource("TileSetAtlasSource_02kkc")
 
 [node name="Main Game" type="Node2D" unique_id=1465890065]
 script = ExtResource("1_2pltu")
@@ -59,7 +67,7 @@ tile_set = SubResource("TileSet_8vrlf")
 [node name="Furniture" type="TileMapLayer" parent="." unique_id=1276484325]
 y_sort_enabled = true
 position = Vector2(0, -30)
-tile_map_data = PackedByteArray("AAAGAAgAyAAAAAAAAAAFAAcAyAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAGAAgAyAAAAAAAAAAFAAcAyAAAAAAAAAAFAAoALAEAAAAAAAAFAAsALAEAAAAAAAAGAAwALAEAAAAAAAA=")
 tile_set = SubResource("TileSet_8vrlf")
 script = ExtResource("7_4srsv")
 
@@ -70,3 +78,6 @@ y_sort_enabled = true
 visible = false
 
 [node name="Main UI" parent="." unique_id=1864433987 instance=ExtResource("10_mf81u")]
+
+[node name="Entrance" type="Marker2D" parent="." unique_id=1032941020]
+position = Vector2(536, 186)

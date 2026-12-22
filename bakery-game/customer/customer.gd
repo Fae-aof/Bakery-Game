@@ -20,13 +20,11 @@ func _ready() -> void:
 	for i in get_tree().get_nodes_in_group("counter"):
 		if !i.empty:
 			counters.append(i)
-	if counters != []:
-		food = counters.pick_random().current_recipe
-	else:
-		queue_free()
-		return
 	var tables = get_tree().get_nodes_in_group("table")
-	if tables != []:
+	if tables != [] and counters != []:
+		var counter = counters.pick_random()
+		food = counter.current_recipe
+		counter.taken()
 		table = tables.pick_random()
 		table.filled()
 		spot = table.get_node("Spot").global_position

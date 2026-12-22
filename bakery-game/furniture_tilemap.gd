@@ -1,5 +1,7 @@
 extends TileMapLayer
 
+@onready var marker: Sprite2D = $Marker
+
 var tile_dict = {
 	201 : preload("res://Baking/oven.tscn"),
 	301 : preload("res://Furniture/counter.tscn"),
@@ -7,8 +9,11 @@ var tile_dict = {
 }
 
 var parent_node
+var build_id 
+var building = false
 
 func _ready() -> void:
+	marker.hide()
 	parent_node = get_parent().get_node("Furniture Parent")
 	replace_tiles()
 
@@ -29,3 +34,23 @@ func replace_tile_with_object(tile_pos : Vector2, object_scene : PackedScene):
 		var local = map_to_local(tile_pos)
 		object.global_position = to_global(local) - Vector2(68 , 66)
 		parent_node.add_child(object)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if build_id != null:
+			var pos = marker.position
+			var map_pos = local_to_map(pos)
+			set_cell(map_pos, build_id, Vector2i(0, 0))
+			replace_tiles()
+			build_id = null
+			building = false
+			marker.hide()
+
+func _process(delta: float) -> void:
+	if building:
+		var pos = get_global_mouse_position()
+		var map_pos = local_to_map(pos)
+		marker.show()
+		marker.position = map_to_local(map_pos)
+	

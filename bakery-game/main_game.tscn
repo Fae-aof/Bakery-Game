@@ -79,6 +79,10 @@ tile_map_data = PackedByteArray("AAAGAAgAyQAAAAAAAAAFAAcAyQAAAAAAAAAFAAoALQEAAAA
 tile_set = SubResource("TileSet_8vrlf")
 script = ExtResource("7_4srsv")
 
+[node name="Marker" type="Sprite2D" parent="Furniture" unique_id=9030850]
+position = Vector2(0, 30)
+texture = ExtResource("5_2pltu")
+
 [node name="Furniture Parent" type="Node2D" parent="." unique_id=651453267]
 y_sort_enabled = true
 
@@ -91,9 +95,11 @@ visible = false
 position = Vector2(536, 186)
 
 [node name="Button" type="Button" parent="." unique_id=655293180]
-offset_left = 957.0
+offset_left = 26.0
 offset_top = 595.0
-offset_right = 1234.0
+offset_right = 303.0
 offset_bottom = 689.0
+text = "New Table
+Cost: 10"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -5,13 +5,22 @@ extends Node2D
 
 @onready var furniture: TileMapLayer = $Furniture
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		var pos = get_local_mouse_position()
-		var map_pos = furniture.local_to_map(pos)
+var timer = 0
 
+
+func _process(delta: float) -> void:
+	timer += delta
+	if timer >= 1:
+		spawn_customer()
+		timer = 0
 
 func _on_button_pressed() -> void:
+	if GameManager.money >= 10:
+		GameManager.money -= 10
+		furniture.build_id = 401
+		furniture.building = true
+
+func spawn_customer():
 	var customer = customer_scene.instantiate()
 	add_child(customer)
 	customer.global_position = entrance.global_position

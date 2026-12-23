@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://d0p2cp7yhflar" path="res://Tiles/oven.png" id="2_kqv2n"]
 
 [node name="Buy Furniture" type="Button" unique_id=1351393751]
+custom_minimum_size = Vector2(250, 105)
 offset_left = 26.0
 offset_top = 595.0
 offset_right = 257.0

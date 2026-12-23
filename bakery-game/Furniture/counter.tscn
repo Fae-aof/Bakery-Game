@@ -2,12 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://cgls8p34k1ar1" path="res://Tiles/cream counter.png" id="1_tpox3"]
 [ext_resource type="Script" uid="uid://63bitd15jv0p" path="res://Furniture/counter.gd" id="2_hd0nn"]
+[ext_resource type="Resource" uid="uid://b2cwcqdtupe0k" path="res://Furniture/Resources/cream counter.tres" id="3_v7a0e"]
 
 [node name="Counter" type="Button" unique_id=1812453325 groups=["counter"]]
 y_sort_enabled = true
 icon = ExtResource("1_tpox3")
 flat = true
 script = ExtResource("2_hd0nn")
+resource = ExtResource("3_v7a0e")
 
 [node name="Food" type="Sprite2D" parent="." unique_id=1359338330]
 position = Vector2(64, 40)

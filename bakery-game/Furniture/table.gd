@@ -2,6 +2,10 @@ extends Sprite2D
 
 @onready var point: Label = $Point
 
+#all furniture
+@export var resource : Furniture
+var tile_pos
+
 func filled():
 	remove_from_group("table")
 
@@ -20,3 +24,11 @@ func label_pop(value : int):
 	tweenB.tween_property(point, "modulate:a", 0.0, 1)
 	await get_tree().create_timer(1).timeout
 	point.hide()
+
+
+func _on_button_pressed() -> void:
+	if GameManager.build_mode_on and !GameManager.move_mode_on:
+		GameManager.building.emit(resource)
+		GameManager.remove_tile.emit(tile_pos)
+		GameManager.move_mode_on = true
+		queue_free()

@@ -1,7 +1,6 @@
 extends TileMapLayer
 
 @onready var marker: Sprite2D = $Marker
-@onready var cancel: Button = $"../Cancel"
 
 var tile_dict = {
 	201 : preload("res://Baking/oven.tscn"),
@@ -17,6 +16,7 @@ var current_furniture = null
 func _ready() -> void:
 	hide()
 	GameManager.connect("building", activate_placing)
+	GameManager.connect("remove_tile", remove_tile)
 	parent_node = get_parent().get_node("Furniture Parent")
 	replace_tiles()
 
@@ -36,6 +36,7 @@ func replace_tile_with_object(tile_pos : Vector2, object_scene : PackedScene):
 		var object = object_scene.instantiate()
 		var local = map_to_local(tile_pos)
 		object.global_position = to_global(local) - Vector2(68 , 66)
+		object.tile_pos = tile_pos
 		parent_node.add_child(object)
 
 
@@ -45,7 +46,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			var pos = marker.position
 			var map_pos = local_to_map(pos)
 			if get_cell_source_id(map_pos) == 9:
-				GameManager.money -= current_furniture.cost
+				if !GameManager.move_mode_on:
+					GameManager.money -= current_furniture.cost
 				set_cell(map_pos, build_id, Vector2i(0, 0))
 				replace_tiles()
 				disable_placing()
@@ -62,10 +64,13 @@ func activate_placing(furniture : Furniture):
 	current_furniture = furniture
 	building = true
 	marker.texture = furniture.sprite
-	cancel.show()
 
 func disable_placing():
 	build_id = null
 	building = false
 	hide()
-	cancel.hide()
+	GameManager.placed.emit()
+	GameManager.move_mode_on = false
+
+func remove_tile(tile_pos : Vector2i):
+	set_cell(tile_pos, 9, Vector2i(0, 0))

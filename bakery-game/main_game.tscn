@@ -15,10 +15,6 @@
 [ext_resource type="Texture2D" uid="uid://djfuhxclfuckj" path="res://Tiles/path pastel.png" id="8_umrn2"]
 [ext_resource type="Texture2D" uid="uid://c57dbq1cnr0xe" path="res://Tiles/green.png" id="9_jgkyn"]
 [ext_resource type="PackedScene" uid="uid://b0mgr3ypf1dgn" path="res://main_ui.tscn" id="10_mf81u"]
-[ext_resource type="PackedScene" uid="uid://fh57plad8jwu" path="res://Furniture/building/buy furniture button.tscn" id="14_borgi"]
-[ext_resource type="Resource" uid="uid://bud4bf3nfqlvk" path="res://Furniture/Resources/basic table.tres" id="15_ih6an"]
-[ext_resource type="Resource" uid="uid://b2cwcqdtupe0k" path="res://Furniture/Resources/cream counter.tres" id="16_umrn2"]
-[ext_resource type="Resource" uid="uid://cv48tn1td01db" path="res://Furniture/Resources/basic oven.tres" id="17_2i4tw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l5ukw"]
 resource_name = "grass"
@@ -96,18 +92,6 @@ sources/8 = SubResource("TileSetAtlasSource_qpaub")
 sources/2 = SubResource("TileSetAtlasSource_umrn2")
 sources/3 = SubResource("TileSetAtlasSource_2i4tw")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vivr"]
-bg_color = Color(0.9203174, 0.5647333, 0.46841782, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.52975047, 0.13924271, 0.12205718, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
 [node name="Main Game" type="Node2D" unique_id=1465890065]
 script = ExtResource("1_2pltu")
 
@@ -139,29 +123,3 @@ visible = false
 
 [node name="Entrance" type="Marker2D" parent="." unique_id=1032941020]
 position = Vector2(536, 186)
-
-[node name="Button" parent="." unique_id=1351393751 instance=ExtResource("14_borgi")]
-furniture = ExtResource("15_ih6an")
-
-[node name="Button2" parent="." unique_id=1572704632 instance=ExtResource("14_borgi")]
-offset_left = 293.0
-offset_right = 524.0
-furniture = ExtResource("16_umrn2")
-
-[node name="Button3" parent="." unique_id=1310479677 instance=ExtResource("14_borgi")]
-offset_left = 557.0
-offset_right = 788.0
-furniture = ExtResource("17_2i4tw")
-
-[node name="Cancel" type="Button" parent="." unique_id=466250821]
-visible = false
-offset_left = 1057.0
-offset_top = 625.0
-offset_right = 1243.0
-offset_bottom = 697.0
-theme_override_colors/font_color = Color(0.36305308, 0.08207264, 0.07094491, 1)
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_1vivr")
-text = "Cancel"
-
-[connection signal="pressed" from="Cancel" to="." method="_on_cancel_pressed"]

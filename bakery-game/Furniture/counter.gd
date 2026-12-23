@@ -1,5 +1,9 @@
 extends Button
 
+#all furniture
+@export var resource : Furniture
+var tile_pos
+
 @onready var food: Sprite2D = $Food
 @onready var name_label: Label = $Info/VBoxContainer/Name
 @onready var servings_label: Label = $Info/VBoxContainer/Servings
@@ -28,7 +32,12 @@ func taken():
 
 
 func _on_pressed() -> void:
-	if !empty:
+	if GameManager.build_mode_on and !GameManager.move_mode_on:
+		GameManager.building.emit(resource)
+		GameManager.remove_tile.emit(tile_pos)
+		GameManager.move_mode_on = true
+		queue_free()
+	elif !empty:
 		info.show()
 		await get_tree().create_timer(1).timeout
 		info.hide()

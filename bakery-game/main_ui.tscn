@@ -1,6 +1,22 @@
 [gd_scene format=3 uid="uid://b0mgr3ypf1dgn"]
 
 [ext_resource type="Script" uid="uid://cafqsstlyq7i2" path="res://main_ui.gd" id="1_2ppmm"]
+[ext_resource type="PackedScene" uid="uid://fh57plad8jwu" path="res://Furniture/building/buy furniture button.tscn" id="2_llbac"]
+[ext_resource type="Resource" uid="uid://bud4bf3nfqlvk" path="res://Furniture/Resources/basic table.tres" id="3_n1q3t"]
+[ext_resource type="Resource" uid="uid://b2cwcqdtupe0k" path="res://Furniture/Resources/cream counter.tres" id="4_il2or"]
+[ext_resource type="Resource" uid="uid://cv48tn1td01db" path="res://Furniture/Resources/basic oven.tres" id="5_1v8me"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b7t0n"]
+bg_color = Color(0.9203174, 0.5647333, 0.46841782, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.52975047, 0.13924271, 0.12205718, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="Main UI" type="CanvasLayer" unique_id=1864433987]
 script = ExtResource("1_2ppmm")
@@ -15,3 +31,72 @@ theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 52
 text = "Money: "
+
+[node name="Build Panel" type="Panel" parent="." unique_id=1676691185]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -210.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Build Panel" unique_id=926659467]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Button Parent" type="HBoxContainer" parent="Build Panel/MarginContainer" unique_id=1744053278]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 20
+
+[node name="Button" parent="Build Panel/MarginContainer/Button Parent" unique_id=1351393751 instance=ExtResource("2_llbac")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+furniture = ExtResource("3_n1q3t")
+
+[node name="Button2" parent="Build Panel/MarginContainer/Button Parent" unique_id=204417188 instance=ExtResource("2_llbac")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+furniture = ExtResource("4_il2or")
+
+[node name="Button3" parent="Build Panel/MarginContainer/Button Parent" unique_id=1734097695 instance=ExtResource("2_llbac")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+furniture = ExtResource("5_1v8me")
+
+[node name="Cancel" type="Button" parent="." unique_id=48228855]
+visible = false
+offset_left = 1057.0
+offset_top = 625.0
+offset_right = 1243.0
+offset_bottom = 697.0
+theme_override_colors/font_color = Color(0.36305308, 0.08207264, 0.07094491, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_b7t0n")
+text = "Cancel"
+
+[node name="Build Mode" type="Button" parent="." unique_id=1443074068]
+offset_left = 29.0
+offset_top = 528.0
+offset_right = 222.0
+offset_bottom = 577.0
+theme_override_colors/font_color = Color(0.36305308, 0.08207264, 0.07094491, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_b7t0n")
+text = "Build Mode"
+
+[connection signal="pressed" from="Cancel" to="." method="_on_cancel_pressed"]
+[connection signal="pressed" from="Build Mode" to="." method="_on_build_mode_pressed"]

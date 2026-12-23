@@ -1,5 +1,9 @@
 extends Button
 
+#all furniture
+@export var resource : Furniture
+var tile_pos
+
 @onready var cooking_bar: ProgressBar = $"Cooking Bar"
 @onready var time_left_label: Label = $"Time Left Label"
 
@@ -12,7 +16,12 @@ var total_time = 0
 var current_recipe
 
 func _on_pressed() -> void:
-	if done:
+	if GameManager.build_mode_on and !GameManager.move_mode_on:
+		GameManager.building.emit(resource)
+		GameManager.remove_tile.emit(tile_pos)
+		GameManager.move_mode_on = true
+		queue_free()
+	elif done:
 		if GameManager.done_baking(current_recipe):
 			baking = false
 			cooking_bar.hide()

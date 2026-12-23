@@ -4,7 +4,12 @@ extends Node
 var selected_oven
 
 signal show_recipes
+
 signal building
+signal placed
+signal remove_tile
+var build_mode_on = false
+var move_mode_on = false
 
 func start_baking(recipe : Recipe):
 	selected_oven.bake(recipe)

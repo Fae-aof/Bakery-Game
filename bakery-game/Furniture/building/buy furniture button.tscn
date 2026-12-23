@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://fh57plad8jwu"]
+
+[ext_resource type="Script" uid="uid://cxxg0odnw0sdf" path="res://Furniture/building/buy_furniture_button.gd" id="1_103p1"]
+[ext_resource type="Texture2D" uid="uid://d0p2cp7yhflar" path="res://Tiles/oven.png" id="2_kqv2n"]
+
+[node name="Buy Furniture" type="Button" unique_id=1351393751]
+offset_left = 26.0
+offset_top = 595.0
+offset_right = 257.0
+offset_bottom = 689.0
+script = ExtResource("1_103p1")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1027464631]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -104.5
+offset_top = -40.0
+offset_right = 104.5
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Image" type="TextureRect" parent="HBoxContainer" unique_id=1846796288]
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("2_kqv2n")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=49643272]
+layout_mode = 2
+
+[node name="Title Label" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=242335728]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+text = "Title"
+horizontal_alignment = 1
+
+[node name="Cost Label" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1471585235]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+text = "Cost"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

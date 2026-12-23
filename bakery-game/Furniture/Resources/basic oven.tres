@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Furniture" format=3 uid="uid://cv48tn1td01db"]
+
+[ext_resource type="Script" uid="uid://cfmr6uewij8hj" path="res://Furniture/furniture resource.gd" id="1_hs6ua"]
+[ext_resource type="Texture2D" uid="uid://d0p2cp7yhflar" path="res://Tiles/oven.png" id="2_sn70f"]
+
+[resource]
+script = ExtResource("1_hs6ua")
+title = "Basic Oven"
+sprite = ExtResource("2_sn70f")
+cost = 100
+build_id = 201
+metadata/_custom_type_script = "uid://cfmr6uewij8hj"

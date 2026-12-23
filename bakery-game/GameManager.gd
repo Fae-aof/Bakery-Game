@@ -4,6 +4,7 @@ extends Node
 var selected_oven
 
 signal show_recipes
+signal building
 
 func start_baking(recipe : Recipe):
 	selected_oven.bake(recipe)

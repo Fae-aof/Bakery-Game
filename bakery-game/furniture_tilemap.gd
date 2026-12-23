@@ -17,6 +17,7 @@ func _ready() -> void:
 	hide()
 	GameManager.connect("building", activate_placing)
 	GameManager.connect("remove_tile", remove_tile)
+	GameManager.connect("moving", activate_moving)
 	parent_node = get_parent().get_node("Furniture Parent")
 	replace_tiles()
 
@@ -42,13 +43,20 @@ func replace_tile_with_object(tile_pos : Vector2, object_scene : PackedScene):
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if GameManager.move_mode_on:
+			var pos = marker.position
+			var global_pos = to_global(marker.position) - Vector2(68 , 66)
+			var map_pos = local_to_map(pos)
+			if get_cell_source_id(map_pos) == 9:
+				GameManager.move_furniture(global_pos, map_pos)
+				set_cell(map_pos, 8, Vector2i(0,0))
+				disable_placing()
 		if build_id != null:
 			var pos = marker.position
 			var map_pos = local_to_map(pos)
 			if get_cell_source_id(map_pos) == 9:
-				if !GameManager.move_mode_on:
-					GameManager.money -= current_furniture.cost
 				set_cell(map_pos, build_id, Vector2i(0, 0))
+				GameManager.money -= current_furniture.cost
 				replace_tiles()
 				disable_placing()
 
@@ -60,6 +68,7 @@ func _process(delta: float) -> void:
 		marker.position = map_to_local(map_pos)
 	
 func activate_placing(furniture : Furniture):
+	GameManager.place_mode_on = true
 	build_id = furniture.build_id
 	current_furniture = furniture
 	building = true
@@ -68,9 +77,17 @@ func activate_placing(furniture : Furniture):
 func disable_placing():
 	build_id = null
 	building = false
+	current_furniture = null
 	hide()
 	GameManager.placed.emit()
+	GameManager.place_mode_on = false
+	GameManager.moving_furniture = null
 	GameManager.move_mode_on = false
 
 func remove_tile(tile_pos : Vector2i):
 	set_cell(tile_pos, 9, Vector2i(0, 0))
+
+func activate_moving(furniture : Furniture):
+	current_furniture = furniture
+	building = true
+	marker.texture = furniture.sprite

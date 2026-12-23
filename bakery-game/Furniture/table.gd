@@ -27,8 +27,13 @@ func label_pop(value : int):
 
 
 func _on_button_pressed() -> void:
-	if GameManager.build_mode_on and !GameManager.move_mode_on:
-		GameManager.building.emit(resource)
-		GameManager.remove_tile.emit(tile_pos)
-		GameManager.move_mode_on = true
-		queue_free()
+	if GameManager.build_mode_on:
+		if !GameManager.move_mode_on and !GameManager.place_mode_on:
+			GameManager.moving.emit(resource)
+			GameManager.remove_tile.emit(tile_pos)
+			GameManager.moving_furniture = self
+			GameManager.move_mode_on = true
+
+func reposition(pos : Vector2, new_tile : Vector2i):
+	global_position = pos
+	tile_pos = new_tile

@@ -30,14 +30,19 @@ func taken():
 		food.texture = null
 		servings = 0
 
-
 func _on_pressed() -> void:
-	if GameManager.build_mode_on and !GameManager.move_mode_on:
-		GameManager.building.emit(resource)
-		GameManager.remove_tile.emit(tile_pos)
-		GameManager.move_mode_on = true
-		queue_free()
-	elif !empty:
-		info.show()
-		await get_tree().create_timer(1).timeout
-		info.hide()
+	if GameManager.build_mode_on:
+		if !GameManager.move_mode_on and !GameManager.place_mode_on:
+			GameManager.moving.emit(resource)
+			GameManager.remove_tile.emit(tile_pos)
+			GameManager.moving_furniture = self
+			GameManager.move_mode_on = true
+	else:
+		if !empty:
+			info.show()
+			await get_tree().create_timer(1).timeout
+			info.hide()
+
+func reposition(pos : Vector2, new_tile : Vector2i):
+	global_position = pos
+	tile_pos = new_tile

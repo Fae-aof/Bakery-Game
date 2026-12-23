@@ -16,23 +16,24 @@ var total_time = 0
 var current_recipe
 
 func _on_pressed() -> void:
-	if GameManager.build_mode_on and !GameManager.move_mode_on:
-		GameManager.building.emit(resource)
-		GameManager.remove_tile.emit(tile_pos)
-		GameManager.move_mode_on = true
-		queue_free()
-	elif done:
-		if GameManager.done_baking(current_recipe):
-			baking = false
-			cooking_bar.hide()
-			time_left_label.hide()
-			done = false
-		else:
-			time_left_label.text = "No empty counters"
-	elif !baking:
-		GameManager.show_recipes.emit(recipe_list)
-		GameManager.selected_oven = self
-	
+	if GameManager.build_mode_on:
+		if !GameManager.move_mode_on and !GameManager.place_mode_on:
+			GameManager.moving.emit(resource)
+			GameManager.remove_tile.emit(tile_pos)
+			GameManager.moving_furniture = self
+			GameManager.move_mode_on = true
+	else:
+		if done:
+			if GameManager.done_baking(current_recipe):
+				baking = false
+				cooking_bar.hide()
+				time_left_label.hide()
+				done = false
+			else:
+				time_left_label.text = "No empty counters"
+		elif !baking:
+			GameManager.show_recipes.emit(recipe_list)
+			GameManager.selected_oven = self
 	
 func bake(recipe : Recipe):
 	time_left_label.show()
@@ -57,3 +58,7 @@ func _process(delta: float) -> void:
 			time_left_label.text = "Done"
 			done = true
 			baking = false
+
+func reposition(pos : Vector2, new_tile : Vector2i):
+	global_position = pos
+	tile_pos = new_tile

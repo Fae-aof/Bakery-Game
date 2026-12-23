@@ -2,13 +2,16 @@ extends Node
 
 @export var money = 100
 var selected_oven
+var moving_furniture
 
 signal show_recipes
 
 signal building
+signal moving
 signal placed
 signal remove_tile
 var build_mode_on = false
+var place_mode_on = false
 var move_mode_on = false
 
 func start_baking(recipe : Recipe):
@@ -21,3 +24,6 @@ func done_baking(recipe : Recipe):
 			i.display(recipe)
 			return true
 	return false
+
+func move_furniture(pos : Vector2, new_tile : Vector2i):
+	moving_furniture.reposition(pos, new_tile)

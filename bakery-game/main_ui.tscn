@@ -77,6 +77,25 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 furniture = ExtResource("5_1v8me")
 
+[node name="Cancel" type="Button" parent="Build Panel/MarginContainer" unique_id=1198362603]
+visible = false
+custom_minimum_size = Vector2(200, 90)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.36305308, 0.08207264, 0.07094491, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_b7t0n")
+text = "Cancel"
+
+[node name="Moving Label" type="Label" parent="Build Panel/MarginContainer" unique_id=820947387]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 36
+text = "Moving..."
+
 [node name="Cancel" type="Button" parent="." unique_id=48228855]
 visible = false
 offset_left = 1057.0

@@ -7,7 +7,6 @@ extends Node2D
 
 var timer = 0
 
-
 func _process(delta: float) -> void:
 	timer += delta
 	if timer >= 1:
@@ -20,7 +19,3 @@ func spawn_customer():
 	add_child(customer)
 	customer.global_position = entrance.global_position
 	customer.entrance = entrance.global_position
-
-
-func _on_cancel_pressed() -> void:
-	furniture.disable_placing()

@@ -33,7 +33,13 @@ func _on_button_pressed() -> void:
 			GameManager.remove_tile.emit(tile_pos)
 			GameManager.moving_furniture = self
 			GameManager.move_mode_on = true
+			hide()
 
 func reposition(pos : Vector2, new_tile : Vector2i):
+	show()
 	global_position = pos
 	tile_pos = new_tile
+
+func return_back():
+	show()
+	GameManager.add_tile.emit(tile_pos, 8)

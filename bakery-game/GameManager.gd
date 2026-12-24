@@ -10,6 +10,11 @@ signal building
 signal moving
 signal placed
 signal remove_tile
+signal add_tile
+
+signal cancel_placing
+signal cancel_moving
+
 var build_mode_on = false
 var place_mode_on = false
 var move_mode_on = false
@@ -27,3 +32,6 @@ func done_baking(recipe : Recipe):
 
 func move_furniture(pos : Vector2, new_tile : Vector2i):
 	moving_furniture.reposition(pos, new_tile)
+
+func return_furniture():
+	moving_furniture.return_back()

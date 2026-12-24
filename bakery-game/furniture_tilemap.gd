@@ -18,6 +18,9 @@ func _ready() -> void:
 	GameManager.connect("building", activate_placing)
 	GameManager.connect("remove_tile", remove_tile)
 	GameManager.connect("moving", activate_moving)
+	GameManager.connect("cancel_placing", disable_placing)
+	GameManager.connect("cancel_moving", disable_placing)
+	GameManager.connect("add_tile", add_tile)
 	parent_node = get_parent().get_node("Furniture Parent")
 	replace_tiles()
 
@@ -86,6 +89,9 @@ func disable_placing():
 
 func remove_tile(tile_pos : Vector2i):
 	set_cell(tile_pos, 9, Vector2i(0, 0))
+
+func add_tile(tile_pos : Vector2i, build_id : int):
+	set_cell(tile_pos, build_id, Vector2i(0, 0))
 
 func activate_moving(furniture : Furniture):
 	current_furniture = furniture

@@ -5,8 +5,9 @@
 [ext_resource type="Resource" uid="uid://c6e3bluxws0ko" path="res://Baking/Recipes/muffins.tres" id="3_prw06"]
 [ext_resource type="Script" uid="uid://cr0fg2k4da73a" path="res://Baking/recipe_list.gd" id="4_e5o2g"]
 [ext_resource type="Resource" uid="uid://c3x3e8rfdb1sm" path="res://Baking/Recipes/cupcakes.tres" id="4_vdb8n"]
+[ext_resource type="Resource" uid="uid://bim6b7c54fuex" path="res://Baking/Recipes/chocolate cake.tres" id="5_prw06"]
 
 [resource]
 script = ExtResource("4_e5o2g")
-recipes = Array[Resource]([ExtResource("1_dwrmi"), ExtResource("2_vdb8n"), ExtResource("3_prw06"), ExtResource("4_vdb8n")])
+recipes = Array[Resource]([ExtResource("1_dwrmi"), ExtResource("2_vdb8n"), ExtResource("3_prw06"), ExtResource("4_vdb8n"), ExtResource("5_prw06")])
 metadata/_custom_type_script = "uid://cr0fg2k4da73a"

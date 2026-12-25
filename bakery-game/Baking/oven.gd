@@ -40,7 +40,7 @@ func bake(recipe : Recipe):
 	time_left_label.show()
 	cooking_bar.show()
 	timer = 0
-	total_time = recipe.prep_time * 60
+	total_time = recipe.prep_time * 1
 	cooking_bar.max_value = total_time
 	current_recipe = recipe
 	baking = true

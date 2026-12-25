@@ -12,7 +12,7 @@ script = ExtResource("2_hd0nn")
 resource = ExtResource("3_v7a0e")
 
 [node name="Food" type="Sprite2D" parent="." unique_id=1359338330]
-position = Vector2(64, 40)
+position = Vector2(68, 30)
 
 [node name="Info" type="Panel" parent="." unique_id=1133789292]
 visible = false

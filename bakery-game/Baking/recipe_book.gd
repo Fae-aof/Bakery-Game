@@ -18,12 +18,3 @@ func show_recipes(list : Recipe_List):
 		slot.update_info()
 	for i in slots:
 		i.hide()
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
-func _on_close_pressed() -> void:
-	hide()

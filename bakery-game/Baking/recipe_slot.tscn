@@ -22,6 +22,7 @@ theme_override_constants/margin_bottom = 10
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=791322058]
 layout_mode = 2
+size_flags_vertical = 4
 
 [node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=899349836]
 layout_mode = 2
@@ -38,7 +39,7 @@ text = "Cost: "
 horizontal_alignment = 1
 
 [node name="Image" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=2095344630]
-custom_minimum_size = Vector2(180, 180)
+custom_minimum_size = Vector2(176, 120)
 layout_mode = 2
 size_flags_horizontal = 4
 

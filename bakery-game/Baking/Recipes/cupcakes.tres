@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://c3x3e8rfdb1sm"]
 
 [ext_resource type="Script" uid="uid://c1b12cb7qj6we" path="res://Baking/recipe.gd" id="1_ec6ld"]
+[ext_resource type="Texture2D" uid="uid://dm5bs7g1yg7od" path="res://Sprites/cupcakes.png" id="2_e3840"]
 
 [resource]
 script = ExtResource("1_ec6ld")
+sprite = ExtResource("2_e3840")
 name = "Cupcakes"
 cost = 200
 servings = 240

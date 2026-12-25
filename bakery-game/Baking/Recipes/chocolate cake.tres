@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://bim6b7c54fuex"]
+
+[ext_resource type="Script" uid="uid://c1b12cb7qj6we" path="res://Baking/recipe.gd" id="1_ickjd"]
+[ext_resource type="Texture2D" uid="uid://cvs2lc3kgydtc" path="res://Sprites/chocolate cake.png" id="2_w4gd7"]
+
+[resource]
+script = ExtResource("1_ickjd")
+sprite = ExtResource("2_w4gd7")
+name = "Chocolate Cake"
+cost = 440
+servings = 100
+profit = 2000
+xp = 800
+prep_time = 15.0
+metadata/_custom_type_script = "uid://c1b12cb7qj6we"

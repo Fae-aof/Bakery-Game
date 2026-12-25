@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cr3g3r2rosa8e"
-path="res://.godot/imported/grass pastel.png-a01edeed91b2f7af05ad3b5974a9026c.ctex"
+path="res://.godot/imported/grass pastel.png-bfd08f72c6638cbe397a3c1bc945599d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Tiles/grass pastel.png"
-dest_files=["res://.godot/imported/grass pastel.png-a01edeed91b2f7af05ad3b5974a9026c.ctex"]
+source_file="res://Tiles/test assets/grass pastel.png"
+dest_files=["res://.godot/imported/grass pastel.png-bfd08f72c6638cbe397a3c1bc945599d.ctex"]
 
 [params]
 

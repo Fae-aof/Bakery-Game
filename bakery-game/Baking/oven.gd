@@ -28,6 +28,7 @@ func _on_pressed() -> void:
 	else:
 		if done:
 			if GameManager.done_baking(current_recipe):
+				GameManager.xp += current_recipe.xp
 				baking = false
 				cooking_bar.hide()
 				time_left_label.hide()
@@ -45,7 +46,7 @@ func bake(recipe : Recipe):
 	time_left_label.show()
 	cooking_bar.show()
 	timer = 0
-	total_time = recipe.prep_time * 0.5
+	total_time = recipe.prep_time 
 	cooking_bar.max_value = total_time
 	current_recipe = recipe
 	baking = true

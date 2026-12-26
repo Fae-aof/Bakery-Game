@@ -7,19 +7,21 @@ extends CanvasLayer
 @onready var moving_label: Label = $"Build Panel/MarginContainer/Moving Label"
 @onready var sell: Button = $Sell
 @onready var build_mode: Button = $"Build Mode"
+@onready var xp_label: Label = $"XP Label"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	GameManager.connect("moving", activate_moving)
 	GameManager.connect("placed", cancel.hide)
 	GameManager.connect("placed", disable_moving)
-	for i in button_parent.get_children():
-		i.connect("pressed", activate_placing)
+	GameManager.connect("building", activate_placing)
+
 
 		
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	money_label.text = "Money: " + str(GameManager.money)
+	xp_label.text = "XP: " + str(GameManager.xp)
 
 func _on_build_mode_pressed() -> void:
 	if build_panel.visible:
@@ -29,7 +31,7 @@ func _on_build_mode_pressed() -> void:
 		GameManager.build_mode_on = true
 		build_panel.show()
 
-func activate_placing():
+func activate_placing(furniture : Furniture):
 	build_mode.hide()
 	cancel.show()
 

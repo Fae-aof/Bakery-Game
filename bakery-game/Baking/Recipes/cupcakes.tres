@@ -7,9 +7,9 @@
 script = ExtResource("1_ec6ld")
 sprite = ExtResource("2_e3840")
 name = "Cupcakes"
-cost = 200
-servings = 240
-profit = 1200
-xp = 600
+cost = 220
+servings = 100
+profit = 1000
+xp = 80
 prep_time = 60.0
 metadata/_custom_type_script = "uid://c1b12cb7qj6we"

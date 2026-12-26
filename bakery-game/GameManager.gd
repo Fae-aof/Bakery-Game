@@ -1,6 +1,7 @@
 extends Node
 
-@export var money = 2000
+@export var money = 5
+var xp = 0
 
 var selected_oven
 var moving_furniture

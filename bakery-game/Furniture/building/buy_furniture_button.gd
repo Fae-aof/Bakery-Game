@@ -15,6 +15,5 @@ func _ready() -> void:
 
 func _on_pressed() -> void:
 	if GameManager.money >= furniture.cost:
-		
 		click_fx.play()
 		GameManager.building.emit(furniture)

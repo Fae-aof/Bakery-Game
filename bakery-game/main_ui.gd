@@ -5,6 +5,8 @@ extends CanvasLayer
 @onready var button_parent: HBoxContainer = $"Build Panel/MarginContainer/Button Parent"
 @onready var cancel: Button = $Cancel
 @onready var moving_label: Label = $"Build Panel/MarginContainer/Moving Label"
+@onready var sell: Button = $Sell
+@onready var build_mode: Button = $"Build Mode"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -28,22 +30,34 @@ func _on_build_mode_pressed() -> void:
 		build_panel.show()
 
 func activate_placing():
+	build_mode.hide()
 	cancel.show()
 
 func _on_cancel_pressed() -> void:
 	if GameManager.place_mode_on:
+		build_mode.show()
 		GameManager.cancel_placing.emit()
 	elif GameManager.move_mode_on:
+		build_mode.show()
 		GameManager.return_furniture()
 		GameManager.cancel_moving.emit()
 
 
 func activate_moving(furniture : Furniture):
+	build_mode.hide()
 	cancel.show()
 	moving_label.show()
+	sell.show()
 	button_parent.hide()
 
 func disable_moving():
+	build_mode.show()
 	cancel.hide()
 	moving_label.hide()
+	sell.hide()
 	button_parent.show()
+
+
+func _on_sell_pressed() -> void:
+	GameManager.sell_furniture()
+	build_mode.show()

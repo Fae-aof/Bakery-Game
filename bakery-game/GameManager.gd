@@ -36,3 +36,10 @@ func move_furniture(pos : Vector2, new_tile : Vector2i):
 
 func return_furniture():
 	moving_furniture.return_back()
+
+func sell_furniture():
+	money += floori(moving_furniture.resource.cost * 0.5)
+	remove_tile.emit(moving_furniture.tile_pos)
+	moving_furniture.queue_free()
+	cancel_moving.emit()
+	

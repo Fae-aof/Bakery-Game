@@ -9,7 +9,10 @@ var timer = 0
 
 func _process(delta: float) -> void:
 	timer += delta
-	if timer >= 1:
+	var table_count = get_tree().get_nodes_in_group("table")
+	var modifier = 0.15 * table_count.size()
+	var cooldown = max(0.08, 1 - modifier)
+	if timer >= cooldown:
 		spawn_customer()
 		timer = 0
 

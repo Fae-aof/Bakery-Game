@@ -29,7 +29,8 @@ func _ready() -> void:
 		food = counter.current_recipe
 		counter.taken()
 		table = tables.pick_random()
-		table.filled()
+		if is_instance_valid(table):
+			table.filled()
 		spot = table.get_node("Spot").global_position
 	else:
 		queue_free()
@@ -60,7 +61,8 @@ func _process(delta: float) -> void:
 			GameManager.money += gain
 			eating = false
 			eaten = true
-			table.emptied(gain)
+			if is_instance_valid(table):
+				table.emptied(gain)
 			bar.hide()
 
 func start_eating():

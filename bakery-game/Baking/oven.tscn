@@ -40,13 +40,13 @@ visible = false
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = -45.0
-offset_bottom = -22.0
+offset_top = -54.0
+offset_bottom = -20.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.093160905, 0.09316083, 0.09316083, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 24
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
 text = "0min 0s"
 horizontal_alignment = 1
 

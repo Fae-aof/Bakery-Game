@@ -65,7 +65,7 @@ func _process(delta: float) -> void:
 			ding_fx.volume_db = randf_range(-2, 0)
 			ding_fx.pitch_scale = randf_range(1, 1.02)
 			ding_fx.play()
-			time_left_label.text = "Done"
+			time_left_label.text = "Click to Serve"
 			done = true
 			baking = false
 

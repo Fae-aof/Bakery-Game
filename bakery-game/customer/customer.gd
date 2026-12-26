@@ -51,7 +51,7 @@ func _process(delta: float) -> void:
 		time -= delta
 		bar.value = time
 		if time <= 0.3 and !chinged:
-			paid_fx.volume_db = randf_range(-11, -10)
+			paid_fx.volume_db = randf_range(-13, -12)
 			paid_fx.pitch_scale = randf_range(0.986, 1.03)
 			paid_fx.play()
 			chinged = true

@@ -1,7 +1,10 @@
 Welcome to Bakery Game! (don't have a name yet). This is a passion project to make a game where you manage a bakery. 
 It's based on the mobile game Bakery Story which I played a lot as a kid. I want to remake it and improve its gameplay and features since the original is old and outdated.
 
-Currently the main features are present but there isn't any progression yet.
+Currently the main features are present but there isn't any progression 
+
+BUGS:
+The hitboxes for the furniture are wonky right now. I will fix it in a future update. 
 
 How to Play:
 - Click on ovens to pull up a recipe menu

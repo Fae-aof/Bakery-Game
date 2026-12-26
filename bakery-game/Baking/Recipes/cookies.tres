@@ -11,5 +11,5 @@ cost = 5
 servings = 10
 profit = 30
 xp = 30
-prep_time = 10.0
+prep_time = 5.0
 metadata/_custom_type_script = "uid://c1b12cb7qj6we"

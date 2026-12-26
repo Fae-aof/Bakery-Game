@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cxxg0odnw0sdf" path="res://Furniture/building/buy_furniture_button.gd" id="1_103p1"]
 [ext_resource type="Texture2D" uid="uid://d0p2cp7yhflar" path="res://Tiles/oven.png" id="2_kqv2n"]
+[ext_resource type="AudioStream" uid="uid://btwrj451h7tr5" path="res://audio/506054__mellau__button-click-1.wav" id="3_q1g6i"]
 
 [node name="Buy Furniture" type="Button" unique_id=1351393751]
 custom_minimum_size = Vector2(250, 105)
@@ -44,5 +45,8 @@ custom_minimum_size = Vector2(125, 0)
 layout_mode = 2
 text = "Cost"
 horizontal_alignment = 1
+
+[node name="Click FX" type="AudioStreamPlayer2D" parent="." unique_id=64694041]
+stream = ExtResource("3_q1g6i")
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

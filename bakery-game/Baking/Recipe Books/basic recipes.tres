@@ -9,5 +9,5 @@
 
 [resource]
 script = ExtResource("4_e5o2g")
-recipes = Array[Resource]([ExtResource("1_dwrmi"), ExtResource("2_vdb8n"), ExtResource("3_prw06"), ExtResource("4_vdb8n"), ExtResource("5_prw06")])
+recipes = Array[Resource]([ExtResource("2_vdb8n"), ExtResource("1_dwrmi"), ExtResource("3_prw06"), ExtResource("4_vdb8n"), ExtResource("5_prw06")])
 metadata/_custom_type_script = "uid://cr0fg2k4da73a"

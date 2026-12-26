@@ -9,6 +9,8 @@ var tile_pos
 
 @export var recipe_list : Recipe_List
 
+@onready var ding_fx: AudioStreamPlayer2D = $"Ding FX"
+
 var baking = false
 var done = false
 var timer = 0
@@ -37,10 +39,13 @@ func _on_pressed() -> void:
 			GameManager.selected_oven = self
 	
 func bake(recipe : Recipe):
+	ding_fx.volume_db = randf_range(-2, 0)
+	ding_fx.pitch_scale = randf_range(0.98, 1)
+	ding_fx.play()
 	time_left_label.show()
 	cooking_bar.show()
 	timer = 0
-	total_time = recipe.prep_time * 1
+	total_time = recipe.prep_time * 0.5
 	cooking_bar.max_value = total_time
 	current_recipe = recipe
 	baking = true
@@ -56,6 +61,9 @@ func _process(delta: float) -> void:
 		else:
 			time_left_label.text = str(sec) + "s"
 		if cooking_bar.value >= cooking_bar.max_value:
+			ding_fx.volume_db = randf_range(-2, 0)
+			ding_fx.pitch_scale = randf_range(1, 1.02)
+			ding_fx.play()
 			time_left_label.text = "Done"
 			done = true
 			baking = false

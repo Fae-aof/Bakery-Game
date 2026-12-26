@@ -11,5 +11,5 @@ cost = 100
 servings = 120
 profit = 600
 xp = 480
-prep_time = 6.0
+prep_time = 30.0
 metadata/_custom_type_script = "uid://c1b12cb7qj6we"

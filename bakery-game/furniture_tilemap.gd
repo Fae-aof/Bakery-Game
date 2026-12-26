@@ -1,6 +1,7 @@
 extends TileMapLayer
 
 @onready var marker: Sprite2D = $Marker
+@onready var click_fx: AudioStreamPlayer2D = $"Click FX"
 
 var tile_dict = {
 	201 : preload("res://Baking/oven.tscn"),
@@ -51,6 +52,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			var global_pos = to_global(marker.position) - Vector2(68 , 66)
 			var map_pos = local_to_map(pos)
 			if get_cell_source_id(map_pos) == 9:
+				click_fx.play()
 				GameManager.move_furniture(global_pos, map_pos)
 				set_cell(map_pos, 8, Vector2i(0,0))
 				disable_placing()
@@ -59,6 +61,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			var map_pos = local_to_map(pos)
 			if get_cell_source_id(map_pos) == 9:
 				set_cell(map_pos, build_id, Vector2i(0, 0))
+				click_fx.play()
 				GameManager.money -= current_furniture.cost
 				replace_tiles()
 				disable_placing()
@@ -94,6 +97,7 @@ func add_tile(tile_pos : Vector2i, build_id : int):
 	set_cell(tile_pos, build_id, Vector2i(0, 0))
 
 func activate_moving(furniture : Furniture):
+	click_fx.play()
 	current_furniture = furniture
 	building = true
 	marker.texture = furniture.sprite

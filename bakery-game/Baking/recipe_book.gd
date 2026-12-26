@@ -18,3 +18,7 @@ func show_recipes(list : Recipe_List):
 		slot.update_info()
 	for i in slots:
 		i.hide()
+
+
+func _on_close_pressed() -> void:
+	hide()

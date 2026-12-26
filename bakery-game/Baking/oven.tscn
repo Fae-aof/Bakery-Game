@@ -4,6 +4,13 @@
 [ext_resource type="Script" uid="uid://cq066xs7jloq2" path="res://Baking/oven.gd" id="1_tr0nn"]
 [ext_resource type="Resource" uid="uid://cv48tn1td01db" path="res://Furniture/Resources/basic oven.tres" id="3_spb3f"]
 [ext_resource type="Resource" uid="uid://cey7wfxvc0maj" path="res://Baking/Recipe Books/basic recipes.tres" id="3_xe4g7"]
+[ext_resource type="AudioStream" uid="uid://05josfod7wcr" path="res://audio/862762__tosha73__tiny-hand-bell-ding.wav" id="5_b7fcj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e5o2g"]
+bg_color = Color(0.15686275, 0.15686275, 0.15686275, 0.5411765)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3xixp"]
+bg_color = Color(0.77254903, 0.77254903, 0.77254903, 0.9372549)
 
 [node name="Oven" type="Button" unique_id=690218239]
 y_sort_enabled = true
@@ -24,6 +31,8 @@ anchor_right = 1.0
 offset_top = -17.0
 offset_bottom = -1.0
 grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_e5o2g")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3xixp")
 show_percentage = false
 
 [node name="Time Left Label" type="Label" parent="." unique_id=1921328437]
@@ -34,7 +43,11 @@ anchor_right = 1.0
 offset_top = -45.0
 offset_bottom = -22.0
 grow_horizontal = 2
+theme_override_colors/font_color = Color(0.093160905, 0.09316083, 0.09316083, 1)
 text = "0min 0s"
 horizontal_alignment = 1
+
+[node name="Ding FX" type="AudioStreamPlayer2D" parent="." unique_id=804161596]
+stream = ExtResource("5_b7fcj")
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

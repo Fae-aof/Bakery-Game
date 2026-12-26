@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ckhudaq58hfa8" path="res://Sprites/character ph.png" id="1_2c3mv"]
 [ext_resource type="Script" uid="uid://d01siuf2d3wrq" path="res://customer/customer.gd" id="1_qmmwg"]
+[ext_resource type="AudioStream" uid="uid://6bfjshyvwntf" path="res://audio/184438__capslok__cash-register-fake.wav" id="3_fn4jp"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vivr"]
 radius = 32.0
@@ -23,3 +24,7 @@ offset_right = 53.0
 offset_bottom = -34.0
 value = 100.0
 show_percentage = false
+
+[node name="Paid FX" type="AudioStreamPlayer2D" parent="." unique_id=1019107109]
+stream = ExtResource("3_fn4jp")
+volume_db = -3.88

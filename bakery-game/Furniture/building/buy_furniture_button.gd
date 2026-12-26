@@ -6,6 +6,8 @@ extends Button
 
 @export var furniture : Furniture
 
+@onready var click_fx: AudioStreamPlayer2D = $"Click FX"
+
 func _ready() -> void:
 	title_label.text = furniture.title
 	cost_label.text = "Cost: " + str(furniture.cost)
@@ -13,4 +15,6 @@ func _ready() -> void:
 
 func _on_pressed() -> void:
 	if GameManager.money >= furniture.cost:
+		
+		click_fx.play()
 		GameManager.building.emit(furniture)

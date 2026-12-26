@@ -1,6 +1,7 @@
 extends Area2D
 
 @onready var bar: ProgressBar = $Bar
+@onready var paid_fx: AudioStreamPlayer2D = $"Paid FX"
 
 var speed = 150
 
@@ -11,6 +12,8 @@ var spot
 var time = 2
 var eating = false
 var eaten = false
+
+var chinged = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -46,6 +49,11 @@ func _process(delta: float) -> void:
 	if eating:
 		time -= delta
 		bar.value = time
+		if time <= 0.3 and !chinged:
+			paid_fx.volume_db = randf_range(-11, -10)
+			paid_fx.pitch_scale = randf_range(0.986, 1.03)
+			paid_fx.play()
+			chinged = true
 		if time <= 0:
 			spot = entrance
 			var gain = food.profit / food.servings

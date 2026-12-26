@@ -19,9 +19,11 @@ How I'm making this game:
 I'm making this game in godot and making the pixel art in pixilart.com. Sound effects are from freesound.org. 
 For now, I have the key mechanics down like the baking, earning money and building. I hope to keep working on adding more content in the future.
 
-building fx - https://freesound.org/people/CapsLok/sounds/184438/
-customer paying fx - https://freesound.org/people/Mellau/sounds/506054/
-baking fx - https://freesound.org/people/tosha73/sounds/862762/
+
+Credits:
+- building fx - https://freesound.org/people/CapsLok/sounds/184438/
+- customer paying fx - https://freesound.org/people/Mellau/sounds/506054/
+- baking fx - https://freesound.org/people/tosha73/sounds/862762/
 
 <img width="1267" height="698" alt="image" src="https://github.com/user-attachments/assets/2e8e75c6-a65c-4459-94cf-db4689f048f8" />
 <img width="1272" height="712" alt="image" src="https://github.com/user-attachments/assets/54138e6f-6b67-449b-8e83-676e69617f76" />
